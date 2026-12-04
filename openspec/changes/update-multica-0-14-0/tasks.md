@@ -27,7 +27,7 @@
 
 ## 5. Verification implementation
 
-- [ ] 5.1 Extend `scripts/e2e/verify_multica_test.py` and existing unit fixtures with case selection, parameterized stand bindings, second-identity support, and read-only document-fixture inputs; retain current gates, sanitizer, manifest, resource registry, and cleanup.
+- [ ] 5.1 Extend `scripts/e2e/verify_multica_test.py` and existing unit fixtures with case selection, parameterized declared stand/profile/daemon bindings, optional operator-provided second-identity support, and optional operator-provided read-only document-fixture inputs; retain current gates, sanitizer, manifest, resource registry, and cleanup, and fail readiness for E2E-01P or E2E-03A/D when their material inputs are absent.
 - [ ] 5.2 Extend existing CI tests/fixtures for mappings, deterministic generation, source links, privacy, compatibility, packaging, and live-test collection exclusion; add no CI framework.
 - [ ] 5.3 Run focused offline checks and repository gates within the local automatic-test limit; move longer suites to existing GitHub Actions on the published exact revision and record commands/exits.
 
@@ -38,6 +38,6 @@
 
 ## 7. Independent exact-revision evidence
 
-- [ ] 7.1 Publish normally, verify remote SHA equality, and prove readiness for the isolated project stand, dedicated `multica-test` profiles/data namespace, and capture renderer.
+- [ ] 7.1 Publish normally, verify remote SHA equality, and prove readiness for the declared isolated project stand, single dedicated `multica-test` profile/daemon and data namespace, and capture renderer; record E2E-01P and E2E-03A/D as blocked unless the operator separately provides and proves their missing second identity/document fixture inputs.
 - [ ] 7.2 Have an independent Tester run the focused script and a separate public-SDK walkthrough, capture normalized text plus genuine baseline/candidate PNGs for changed read output, and retain failed diagnostics without claiming PASS.
-- [ ] 7.3 Attach sanitized commands, exits, assertions, hashes/revisions, MR/commit/file links, images, and cleanup result to Multica with read-back; preserve evidence branch/MR/commits and do not merge, close, or delete them without authorization.
+- [ ] 7.3 Attach sanitized commands, exits, assertions, hashes/revisions, GitHub branch/commit/file links, an optional GitHub PR link only when a PR exists, images, blocked-input findings, and cleanup result to Multica with read-back; preserve the evidence branch/commits and any PR, and do not merge, close, or delete them without authorization.

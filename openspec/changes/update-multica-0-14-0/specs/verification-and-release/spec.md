@@ -21,7 +21,7 @@ Focused live verification SHALL prove only blocker privacy/lifecycle, handoff ro
 #### Scenario: Readiness gate protects the attempt
 
 - **WHEN** Tester begins live verification
-- **THEN** exact product/test revisions, isolated `multica-test` profiles/daemons/data, stand health, renderer, focused checks, and outside-Git evidence destination are recorded before mutation
+- **THEN** exact product/test revisions, the declared isolated `multica-test` profile/daemon/data, stand health, renderer, focused checks, and outside-Git evidence destination are recorded before mutation, and any case requiring an undeclared second identity or document fixture remains blocked until the operator supplies and proves that material input
 
 #### Scenario: Independent walkthrough is not a test rerun
 
@@ -36,7 +36,7 @@ Focused live verification SHALL prove only blocker privacy/lifecycle, handoff ro
 #### Scenario: Cleanup preserves proof
 
 - **WHEN** live verification ends or fails
-- **THEN** only test-owned stand resources are removed while evidence branch/MR/commits and attachments remain
+- **THEN** only test-owned stand resources are removed while the GitHub evidence branch/commits, any GitHub PR that actually exists, and Multica attachments remain
 
 ### Requirement: Evidence publication is exact-revision and attachment based
 
@@ -45,7 +45,7 @@ Results SHALL be published in Multica with attachment read-back; raw evidence SH
 #### Scenario: Tester publishes complete result
 
 - **WHEN** verification finishes
-- **THEN** final comment identifies revisions, commands/exits, assertions, links, images, provenance, cleanup, and findings, and read-back confirms attachments
+- **THEN** final comment identifies revisions, commands/exits, assertions, GitHub branch/commit/file links, an optional GitHub PR link only when one exists, images, provenance, cleanup, missing-input blockers, and findings, and read-back confirms attachments
 
 #### Scenario: Planning artifacts do not claim execution
 
