@@ -5,8 +5,8 @@
 - Upstream baseline: Multica `0.7.1` at `aec9b0b1699939a6d993da9ca2ebd2c62900a8e0`
 - Upstream target: Multica `0.16.1` release `484593708` at `c0409c2666eeb36b8f8cad3ff52a5b09aa55f31b`
 - Estimate source of truth: root planning issue properties `Estimate, hours`, `Estimate min, hours`, and `Estimate max, hours`; numeric totals are intentionally absent here.
-- Estimate basis: full remaining implementation for one experienced developer familiar with the stack, without AI acceleration. Confidence is medium and calibration is unavailable; uncertainty is driven by the breadth of semantic response adaptation and exact live-target readiness.
-- Delivery mode: `dag`, permitted because `Estimate, hours` is above the topology threshold and stages 3 and 4 each contain independent write-safe siblings.
+- Estimate basis: full remaining implementation for one experienced developer familiar with the stack, without AI acceleration. Confidence is medium and calibration is unavailable; uncertainty is driven by the breadth of semantic response adaptation and exact live-target readiness. The estimate permits DAG delivery, while actual parallelism is limited to the independent test and documentation work after runtime stabilization.
+- Delivery mode: `dag`, permitted because `Estimate, hours` is above the topology threshold and stage 4 contains the independent write-safe siblings `WP-04-tests` and `WP-05-docs`.
 - Planning authority: proposal, design, delta specs, and tasks in this change. Operational status and assignee state remain in Multica.
 
 ## Ponytail minimality record
@@ -58,7 +58,7 @@ Readiness SHALL verify exact product/package/test revisions, `multica-test versi
 | `WP-06-release` | 5 | `WP-04-tests`, `WP-05-docs` | 4.5–4.6, 5.2–5.3 |
 | `WP-07-evidence` | 6 | `WP-06-release` | 6.1–6.4 |
 
-Stages are contiguous topological levels. Stage 4 is a real parallel frontier: tests and documentation have non-conflicting primary write zones after the runtime contract stabilizes. Stage 3 can proceed only after generated contract shape exists; stage 5 fans in before package/live/CI consolidation.
+Stages are contiguous topological levels. Stage 4 is the single real parallel frontier: tests and documentation have non-conflicting primary write zones after the runtime contract stabilizes. Stage 3 contains only `WP-03-runtime`, which proceeds after the generated contract shape exists; stage 5 fans in after both stage-4 siblings before package/live/CI consolidation.
 
 ### WP-01-contract
 
